@@ -1,0 +1,6 @@
+# Ignore exact file
+ignored.yaml
+
+# Ignore temporary files except the kept one
+temp-*.yaml
+!temp-keep.yaml

@@ -41,6 +41,12 @@ func LoadFolder(folderPath string) (*Config, error) {
 		return nil, fmt.Errorf("folderPath is not a directory")
 	}
 
+	// Load .yamltectureignore if present in the folder
+	ignorer, err := loadIgnoreFile(filepath.Join(folderPath, ignoreFileName))
+	if err != nil {
+		return nil, fmt.Errorf("error loading %s: %w", ignoreFileName, err)
+	}
+
 	// Loop through the folder contents loading in all .yaml files with LoadConfig
 	configs := []*Config{}
 	files, err := os.ReadDir(folderPath)
@@ -52,6 +58,9 @@ func LoadFolder(folderPath string) (*Config, error) {
 			continue
 		}
 		if filepath.Ext(file.Name()) == ".yaml" {
+			if ignorer != nil && ignorer.Matches(file.Name(), false) {
+				continue
+			}
 			config, err := LoadConfig(filepath.Join(folderPath, file.Name()))
 			if err != nil {
 				return nil, fmt.Errorf("error loading config file: %v", err)

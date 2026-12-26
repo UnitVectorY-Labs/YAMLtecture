@@ -1,0 +1,7 @@
+nodes:
+  - id: node_temp_keep
+    type: Application
+    attributes:
+      name: "Temporary Kept Node"
+
+links:

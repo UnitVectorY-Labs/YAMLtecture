@@ -62,6 +62,21 @@ The only input for this command is the `--in=<folderPath>` flag, which is used t
 
 The output of this command is the resulting config YAML, which is written to STDOUT. If `--out=<filePath>` is specified, the output is written to the specified file instead.
 
+### .yamltectureignore
+
+A `.yamltectureignore` file can be placed in the folder passed to `--in=<folderPath>` to exclude specific `.yaml` files in that folder from being merged. This file follows `.gitignore` pattern syntax, with one pattern per line.
+
+For example, to ignore `example.yaml` and all `temp-*.yaml` files except `temp-keep.yaml`:
+
+```gitignore
+# Ignore specific and temporary files
+example.yaml
+temp-*.yaml
+!temp-keep.yaml
+```
+
+Supported `.gitignore` syntax includes exact filenames, wildcards (`*`, `?`, `**`, and character classes like `[a-z]`), negation with `!` (last matching rule wins), leading `/` root-anchored patterns, trailing `/` directory-only patterns (which do not match regular files), blank lines, and `#` comments.
+
 ## Execute Query
 
 The execute query command, `--executeQuery`, takes in both a configuration file and a query file. The validate config and validate query checks are always performed, but the details as for the failure of these checks are not displayed.

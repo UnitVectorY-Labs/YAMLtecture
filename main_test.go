@@ -198,6 +198,15 @@ func TestCLICommands(t *testing.T) {
 			expectedExitCode: 0,
 			expectedOutFile:  "./tests/example_styled_diagram/mermaid.mmd",
 		},
+		// Merge Config with .yamltectureignore
+		{
+			name: "Merge config with .yamltectureignore",
+			args: []string{
+				"-mergeConfig",
+				"-in=./tests/ignore/configs/"},
+			expectedExitCode: 0,
+			expectedOutFile:  "./tests/ignore/config.yaml",
+		},
 	}
 
 	// For each test case, run the binary as a subprocess.
