@@ -1,0 +1,7 @@
+nodes:
+  - id: node_temp_draft
+    type: Application
+    attributes:
+      name: "Temporary Draft Node"
+
+links:

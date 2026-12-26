@@ -1,0 +1,10 @@
+nodes:
+    - id: node_included
+      type: Application
+      attributes:
+        name: Included Node
+    - id: node_temp_keep
+      type: Application
+      attributes:
+        name: Temporary Kept Node
+links: []
